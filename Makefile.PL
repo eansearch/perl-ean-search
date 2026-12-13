@@ -12,6 +12,7 @@ WriteMakefile(
     META_MERGE        => {
         'meta-spec' => { 'version' => 2 },
          'resources' => {
+             'homepage' => 'https://www.ean-search.org/ean-api-intro.html',
              'repository' => {
                  'type' => 'git',
                  'url'  => 'https://github.com/eansearch/perl-ean-search.git',
