@@ -1,5 +1,11 @@
 Revision history for Perl extension Net::EANSearch.
 
+1.25  Sun Dec 13 18:00:00 2026
+	- fix isbnLookup() for ISBN-10 with a lowercase 'x' check digit
+	- documentation: SEE ALSO section
+	- offline unit tests for request URLs and error handling
+	- Test::NoWarnings is a test-only dependency now
+
 1.24  Sun Dec 13 12:00:00 2026
 	- documentation: add homepage, document creditsRemaining(), more links
 	- return undef / empty list instead of dying when an API call fails

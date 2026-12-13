@@ -29,7 +29,7 @@ our @EXPORT = qw(
 	
 );
 
-our $VERSION = '1.24';
+our $VERSION = '1.25';
 
 our $ALL_LANGUAGES = 99;
 our $ENGLISH = 1;
@@ -82,6 +82,7 @@ sub isbnLookup {
 	my $isbn = shift;
 	my $lang = shift || 1;
 
+	$isbn = uc($isbn); # ISBN-10 check digit may be written as 'x'
 	$isbn =~ s/[^0-9X]//g; # remove any non-numeric characters (and X for ISBN-10)
 	if (length($isbn) == 13) {
 		return $self->barcodeLookup($isbn, $lang); # handle ISBN-13 as EAN
@@ -386,9 +387,19 @@ The EAN database is hosted at L<https://www.ean-search.org>.
 
 For API keys visit L<https://www.ean-search.org/ean-database-api.html>.
 
-The L<API introduction|https://www.ean-search.org/ean-api-intro.html> describes all API operations, with examples in other languages.
+=head1 SEE ALSO
 
-Libraries for other programming languages are listed on the L<EAN-Search libraries page|https://www.ean-search.org/ean-libraries.html>.
+=over 4
+
+=item * L<EAN-Search API introduction|https://www.ean-search.org/ean-api-intro.html> - all API operations, with examples in other languages
+
+=item * L<Why EANs can be invalid|https://www.ean-search.org/blog/invalid-eans.html> - common causes of failed checksum checks, see verifyChecksum()
+
+=item * L<ISBN search|https://www.ean-search.org/isbn-search.html> - look up books by ISBN-10 or ISBN-13 on the website
+
+=item * L<EAN-Search libraries|https://www.ean-search.org/ean-libraries.html> - the same API for Python, Rust, Go, JavaScript and more
+
+=back
 
 =head1 SOURCE
 
